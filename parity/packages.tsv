@@ -1,0 +1,6 @@
+# Upstream packages: the Doctrine ORM releases symfony/demo f42980c installs
+# (its composer.lock). doctrine/dbal is php2rust-doctrine-dbal's (a git
+# dependency); it is not fetched here.
+# Checked out at upstream/<package> by scripts/fetch-upstream.sh.
+# package	version	reference	repository
+doctrine/event-manager	2.1.1	dda33921b198841ca8dbad2eaa5d4d34769d18cf	https://github.com/doctrine/event-manager.git
