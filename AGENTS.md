@@ -25,8 +25,11 @@ This repository ports doctrine/event-manager to Rust, behaviour for behaviour. I
 - SQL through sqlx with bound parameters only. No `unsafe`. No
   `unwrap`/`expect` on anything from a database, a file or the network.
 - Keep `publish = false` until the owner decides to publish.
-- Run `python scripts/dev_check.py full` before a push. There is no hosted
-  CI; do not add GitHub workflows. Tests must also build on Windows.
+- Run `python scripts/port_check.py` before a push: `cargo +nightly fmt
+  --all --check`, then `scripts/dev_check.py full` (fmt, clippy -D warnings
+  with and without `--all-features`, tests, sources/parity/classes checks).
+  There is no hosted CI; do not add GitHub workflows. Tests must also build
+  on Windows.
 - Small commits named after the PHP file (`feat(Connection.php): ...`).
 - Keep the MIT licence and the Doctrine Project's copyright line. No
   wording that suggests Doctrine endorses this work.
