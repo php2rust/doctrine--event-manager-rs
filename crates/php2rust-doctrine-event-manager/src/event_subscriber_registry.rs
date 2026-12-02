@@ -2,12 +2,20 @@
 //!
 //! Upstream: doctrine/event-manager src/EventSubscriberRegistry.php
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
+)]
 use std::sync::Arc;
 
 use crate::event_dispatcher::EventDispatcher;
 use crate::event_subscriber::EventSubscriber;
 
 /// `Doctrine\Common\EventSubscriberRegistry`.
+#[expect(
+    clippy::disallowed_types,
+    reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
+)]
 pub trait EventSubscriberRegistry: EventDispatcher {
     /// Adds an `EventSubscriber`.
     ///

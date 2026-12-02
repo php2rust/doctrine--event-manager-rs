@@ -6,6 +6,7 @@
 //!
 //! Upstream: none
 
+use std::mem;
 use std::sync::{Arc, Mutex};
 
 use php_value::Thrown;
@@ -16,6 +17,10 @@ use php2rust_doctrine_event_manager::{
 use serde_json::{Value as Json, json};
 
 /// The recorder's `Listener`.
+#[expect(
+    clippy::disallowed_types,
+    reason = "the listeners and the test share the call log and the listener objects"
+)]
 struct Listener {
     name: &'static str,
     log: Arc<Mutex<Vec<String>>>,
@@ -36,11 +41,19 @@ impl EventListener for Listener {
     }
 }
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "the listeners and the test share the call log and the listener objects"
+)]
 fn take(log: &Arc<Mutex<Vec<String>>>) -> Json {
-    json!(std::mem::take(&mut *log.lock().unwrap()))
+    json!(mem::take(&mut *log.lock().unwrap()))
 }
 
 #[test]
+#[expect(
+    clippy::disallowed_types,
+    reason = "the listeners and the test share the call log and the listener objects"
+)]
 fn ordering_and_removal_as_php() {
     let data: Json = serde_json::from_str(include_str!("data/event_manager.json")).unwrap();
     let log = Arc::new(Mutex::new(Vec::new()));
