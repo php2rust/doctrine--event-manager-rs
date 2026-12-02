@@ -4,6 +4,11 @@
 //!
 //! Upstream: doctrine/event-manager src/EventManager.php
 
+use std::fmt;
+#[expect(
+    clippy::disallowed_types,
+    reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
+)]
 use std::sync::Arc;
 
 use crate::event_args::{EmptyEventArgs, EventArgs};
@@ -28,6 +33,7 @@ pub struct EventManager {
 }
 
 impl EventManager {
+    /// `new EventManager()`: no listeners.
     pub fn new() -> Self {
         Self::default()
     }
@@ -47,8 +53,8 @@ impl EventManager {
     }
 }
 
-impl std::fmt::Debug for EventManager {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl fmt::Debug for EventManager {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_map()
             .entries(self.listeners.iter().map(|(event, listeners)| {
                 (
@@ -101,6 +107,10 @@ impl EventListenerIntrospector for EventManager {
     }
 }
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
+)]
 impl EventListenerRegistry for EventManager {
     fn add_event_listener(&mut self, events: &[&str], listener: Arc<dyn EventListener>) {
         // Picks the hash code related to that listener
@@ -134,6 +144,10 @@ impl EventListenerRegistry for EventManager {
     }
 }
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
+)]
 impl EventSubscriberRegistry for EventManager {
     fn add_event_subscriber(&mut self, subscriber: Arc<dyn EventSubscriber>) {
         let events = subscriber.get_subscribed_events();

@@ -7,6 +7,10 @@
 
 #![allow(non_snake_case)]
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "the test and the event manager share the listener, as PHP shares the object"
+)]
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -45,11 +49,19 @@ impl EventListener for Listener {
     }
 }
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "the test and the event manager share the listener, as PHP shares the object"
+)]
 struct TestCase {
     this: Arc<Listener>,
     event_manager: EventManager,
 }
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "the test and the event manager share the listener, as PHP shares the object"
+)]
 impl TestCase {
     fn set_up() -> Self {
         Self {
@@ -115,6 +127,10 @@ fn testRemoveEventListener() {
 }
 
 #[test]
+#[expect(
+    clippy::disallowed_types,
+    reason = "the test and the event manager share the listener, as PHP shares the object"
+)]
 fn testAddEventSubscriber() {
     let mut t = TestCase::set_up();
     let event_subscriber: Arc<dyn EventSubscriber> = Arc::new(TestEventSubscriber);
@@ -124,6 +140,10 @@ fn testAddEventSubscriber() {
 }
 
 #[test]
+#[expect(
+    clippy::disallowed_types,
+    reason = "the test and the event manager share the listener, as PHP shares the object"
+)]
 fn testRemoveEventSubscriber() {
     let mut t = TestCase::set_up();
     let event_subscriber: Arc<dyn EventSubscriber> = Arc::new(TestEventSubscriber);

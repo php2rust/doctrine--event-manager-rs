@@ -4,6 +4,11 @@
 //!
 //! Upstream: doctrine/event-manager src/EventListenerRegistry.php
 
+use std::error::Error;
+#[expect(
+    clippy::disallowed_types,
+    reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
+)]
 use std::sync::Arc;
 
 use php_value::Thrown;
@@ -12,7 +17,7 @@ use crate::event_args::EventArgs;
 use crate::event_dispatcher::EventDispatcher;
 
 /// What a listener throws.
-pub type ListenerError = Box<dyn std::error::Error + Send + Sync>;
+pub type ListenerError = Box<dyn Error + Send + Sync>;
 
 /// A listener object.
 pub trait EventListener: Send + Sync {
@@ -37,6 +42,10 @@ pub struct ListenerId(usize);
 
 impl ListenerId {
     /// The id of the object behind `listener`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
+    )]
     pub fn of<T: ?Sized>(listener: &Arc<T>) -> Self {
         Self(Arc::as_ptr(listener).cast::<()>().addr())
     }
@@ -44,9 +53,17 @@ impl ListenerId {
 
 /// An event's listeners, keyed by their ids, in the order they were first
 /// added.
+#[expect(
+    clippy::disallowed_types,
+    reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
+)]
 pub type Listeners = Vec<(ListenerId, Arc<dyn EventListener>)>;
 
 /// `Doctrine\Common\EventListenerRegistry`.
+#[expect(
+    clippy::disallowed_types,
+    reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
+)]
 pub trait EventListenerRegistry: EventDispatcher {
     /// Adds an event listener that listens on the specified events.
     fn add_event_listener(&mut self, events: &[&str], listener: Arc<dyn EventListener>);

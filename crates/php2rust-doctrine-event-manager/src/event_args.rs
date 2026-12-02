@@ -9,6 +9,10 @@
 
 use std::any::Any;
 use std::cell::RefCell;
+#[expect(
+    clippy::disallowed_types,
+    reason = "getEmptyInstance() hands out one shared instance"
+)]
 use std::sync::Arc;
 
 /// `Doctrine\Common\EventArgs`: event data passed to listeners.
@@ -24,10 +28,18 @@ impl EventArgs for EmptyEventArgs {}
 thread_local! {
     /// Single instance of EventArgs (one per thread, as PHP has one per
     /// request).
+    #[expect(
+        clippy::disallowed_types,
+        reason = "getEmptyInstance() hands out one shared instance"
+    )]
     static EMPTY_EVENT_ARGS_INSTANCE: RefCell<Option<Arc<EmptyEventArgs>>> =
         const { RefCell::new(None) };
 }
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "getEmptyInstance() hands out one shared instance"
+)]
 impl EmptyEventArgs {
     /// Gets the single, empty and immutable `EventArgs` instance.
     ///
