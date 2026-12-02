@@ -4,6 +4,7 @@
 //!
 //! Upstream: doctrine/event-manager src/EventListenerRegistry.php
 
+use std::any::type_name;
 use std::error::Error;
 #[expect(
     clippy::disallowed_types,
@@ -24,6 +25,18 @@ pub trait EventListener: Send + Sync {
     /// `$listener->$eventName($eventArgs)`. A listener without such a
     /// method returns [`undefined_method()`], PHP's `Error`.
     fn call(&self, event_name: &str, event_args: &dyn EventArgs) -> Result<(), ListenerError>;
+
+    /// `$listener::class`. A listener that stands for a PHP class gives
+    /// that class's name; the default is the Rust type's name.
+    fn class(&self) -> &str {
+        type_name::<Self>()
+    }
+
+    /// `method_exists($listener, '__invoke')`: the listener is an
+    /// invokable object (a listener of any event). The default is false.
+    fn is_invokable(&self) -> bool {
+        false
+    }
 }
 
 /// PHP's `Error` for a call to a method the listener's class does not have.
