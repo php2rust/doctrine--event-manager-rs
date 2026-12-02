@@ -4,6 +4,7 @@
 //!
 //! Upstream: doctrine/event-manager src/EventListenerRegistry.php
 
+use std::any::type_name;
 use std::error::Error;
 #[expect(
     clippy::disallowed_types,
@@ -28,7 +29,7 @@ pub trait EventListener: Send + Sync {
     /// `$listener::class`. A listener that stands for a PHP class gives
     /// that class's name; the default is the Rust type's name.
     fn class(&self) -> &str {
-        std::any::type_name::<Self>()
+        type_name::<Self>()
     }
 
     /// `method_exists($listener, '__invoke')`: the listener is an
