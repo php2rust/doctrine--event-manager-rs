@@ -26,7 +26,7 @@ pub struct EmptyEventArgs;
 impl EventArgs for EmptyEventArgs {}
 
 thread_local! {
-    /// Single instance of EventArgs (one per thread, as PHP has one per
+    /// Single instance of `EventArgs` (one per thread, as PHP has one per
     /// request).
     #[expect(
         clippy::disallowed_types,
