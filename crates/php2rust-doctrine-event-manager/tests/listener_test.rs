@@ -23,7 +23,7 @@ impl EventListener for Invokable {
         Ok(())
     }
 
-    fn class(&self) -> &str {
+    fn class(&self) -> &'static str {
         "App\\Listener\\Invokable"
     }
 
