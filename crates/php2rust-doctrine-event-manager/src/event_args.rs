@@ -26,7 +26,7 @@ pub struct EmptyEventArgs;
 impl EventArgs for EmptyEventArgs {}
 
 thread_local! {
-    /// Single instance of EventArgs (one per thread, as PHP has one per
+    /// Single instance of `EventArgs` (one per thread, as PHP has one per
     /// request).
     #[expect(
         clippy::disallowed_types,
@@ -48,11 +48,11 @@ impl EmptyEventArgs {
     ///
     /// The benefit from this is that only one empty instance is instantiated and shared
     /// (otherwise there would be instances for every dispatched in the abovementioned form).
-    pub fn get_empty_instance() -> Arc<EmptyEventArgs> {
+    pub fn get_empty_instance() -> Arc<Self> {
         EMPTY_EVENT_ARGS_INSTANCE.with(|instance| {
             instance
                 .borrow_mut()
-                .get_or_insert_with(|| Arc::new(EmptyEventArgs))
+                .get_or_insert_with(|| Arc::new(Self))
                 .clone()
         })
     }
@@ -60,14 +60,14 @@ impl EmptyEventArgs {
     /// The private static `$emptyEventArgsInstance`, as a test reads it
     /// through `ReflectionProperty::getValue()`.
     #[doc(hidden)]
-    pub fn empty_instance_property() -> Option<Arc<EmptyEventArgs>> {
+    pub fn empty_instance_property() -> Option<Arc<Self>> {
         EMPTY_EVENT_ARGS_INSTANCE.with(|instance| instance.borrow().clone())
     }
 
     /// Sets the private static `$emptyEventArgsInstance`, as a test does
     /// through `ReflectionProperty::setValue()`.
     #[doc(hidden)]
-    pub fn set_empty_instance_property(value: Option<Arc<EmptyEventArgs>>) {
+    pub fn set_empty_instance_property(value: Option<Arc<Self>>) {
         EMPTY_EVENT_ARGS_INSTANCE.with(|instance| *instance.borrow_mut() = value);
     }
 }
