@@ -73,7 +73,7 @@ dependencies = [
 [[package]]
 name = "php2rust-value"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?rev=dfcd38a1a2585df7af2ef5957d18c703295615a5#dfcd38a1a2585df7af2ef5957d18c703295615a5"
+source = "git+https://github.com/php2rust/compatibility-tools?rev=0d8807039297ae1a6b4c1e3359f5e94f06a29923#0d8807039297ae1a6b4c1e3359f5e94f06a29923"
 dependencies = [
  "jiff",
 ]
