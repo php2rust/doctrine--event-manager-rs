@@ -1,6 +1,6 @@
 <?php
 // Records doctrine/event-manager's ordering and removal rules for the Rust
-// port: crates/php2rust-doctrine-event-manager/tests/data/event_manager.json.
+// port: tests/data/event_manager.json.
 //
 //   scripts/record.sh event-manager
 //
