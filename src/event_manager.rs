@@ -48,7 +48,12 @@ fn event_mut<'a>(events: &'a mut Events, event: &str) -> Option<&'a mut Listener
     clippy::disallowed_types,
     reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
 )]
-fn register(events: &mut Events, names: &[&str], id: ListenerId, listener: &Arc<dyn EventListener>) {
+fn register(
+    events: &mut Events,
+    names: &[&str],
+    id: ListenerId,
+    listener: &Arc<dyn EventListener>,
+) {
     for &name in names {
         if event(events, name).is_none() {
             events.push((name.to_owned(), Vec::new()));

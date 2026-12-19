@@ -4,10 +4,6 @@
 //! Upstream: none (doctrine/event-manager src/EventManager.php)
 
 use std::sync::atomic::{AtomicUsize, Ordering};
-#[expect(
-    clippy::disallowed_types,
-    reason = "the holders share the event manager, as PHP shares the object"
-)]
 use std::sync::{Arc, Weak};
 
 use php2rust_doctrine_event_manager::{
