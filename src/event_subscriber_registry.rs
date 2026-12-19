@@ -21,11 +21,11 @@ pub trait EventSubscriberRegistry: EventDispatcher {
     ///
     /// The subscriber is asked for all the events it is interested in and added
     /// as a listener for these events.
-    fn add_event_subscriber(&mut self, subscriber: Arc<dyn EventSubscriber>);
+    fn add_event_subscriber(&self, subscriber: Arc<dyn EventSubscriber>);
 
     /// Removes an `EventSubscriber`.
     ///
     /// The subscriber is asked for all the events it is interested in and removed
     /// as a listener for these events.
-    fn remove_event_subscriber(&mut self, subscriber: &Arc<dyn EventSubscriber>);
+    fn remove_event_subscriber(&self, subscriber: &Arc<dyn EventSubscriber>);
 }
