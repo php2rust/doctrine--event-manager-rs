@@ -36,7 +36,7 @@ impl EventListener for Counter {
 }
 
 let counter = Arc::new(Counter::default());
-let mut evm = EventManager::new();
+let evm = EventManager::new();
 evm.add_event_listener(&["postFlush"], counter.clone());
 evm.dispatch_event("postFlush", Some(&PostFlushArgs { count: 3 })).unwrap();
 assert_eq!(3, counter.0.load(Ordering::SeqCst));
@@ -45,6 +45,7 @@ assert_eq!(3, counter.0.load(Ordering::SeqCst));
 | Contract | Source | Evidence |
 |---|---|---|
 | `EventManager`: listeners per event keyed by `ListenerId` (`spl_object_id()`: the `Arc`'s object); adding the same object again keeps its place, removing it and adding it again puts it last; an event keeps its place in `getAllListeners()` once its listeners are removed; `hasListeners()` is false for it | `EventManager.php`, `EventListenerRegistry.php`, `EventListenerIntrospector.php` | EventManagerTest (8); recorded scenario (`tests/data/event_manager.json`, oracle/recorders/event_manager.php, `tests/vectors.rs`) |
+| An event manager is an object its holders share: the trait methods take `&self`, so an `Arc<dyn EventManagerInterface>` changes for all who hold it, also while a listener runs; a clone is another manager with the same listeners, as PHP's `clone` | `EventManager.php` | `tests/shared_test.rs` (2) |
 | `dispatchEvent()`: nothing for an event never registered (the empty `EventArgs` is not created); otherwise each listener's method named after the event (`EventListener::call()`) in order, with the given arguments or the single empty instance; a listener's error ends the dispatch and is returned; `undefined_method()` is PHP's `Error` text | `EventManager.php`, `EventDispatcher.php`, `EventArgs.php` | EventManagerTest; recorded scenario |
 | A listener's `$listener::class` (`EventListener::class()`, by default the Rust type's name) and `method_exists($listener, '__invoke')` (`EventListener::is_invokable()`, by default false), for code that lists listeners (the ORM's `orm:debug:event-manager`) | `EventListenerRegistry.php` | listener_test (1) |
 | `addEventSubscriber()` / `removeEventSubscriber()` with `getSubscribedEvents()` | `EventManager.php`, `EventSubscriber.php`, `EventSubscriberRegistry.php` | EventManagerTest |

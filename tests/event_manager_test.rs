@@ -85,7 +85,7 @@ fn testInitialState() {
 
 #[test]
 fn testAddEventListener() {
-    let mut t = TestCase::set_up();
+    let t = TestCase::set_up();
     let this = t.this();
     t.event_manager
         .add_event_listener(&["preFoo", "postFoo"], this);
@@ -106,7 +106,7 @@ fn testAddEventListener() {
 
 #[test]
 fn testDispatchEvent() {
-    let mut t = TestCase::set_up();
+    let t = TestCase::set_up();
     let this = t.this();
     t.event_manager
         .add_event_listener(&["preFoo", "postFoo"], this);
@@ -117,7 +117,7 @@ fn testDispatchEvent() {
 
 #[test]
 fn testRemoveEventListener() {
-    let mut t = TestCase::set_up();
+    let t = TestCase::set_up();
     let this = t.this();
     t.event_manager
         .add_event_listener(&["preBar"], this.clone());
@@ -132,7 +132,7 @@ fn testRemoveEventListener() {
     reason = "the test and the event manager share the listener, as PHP shares the object"
 )]
 fn testAddEventSubscriber() {
-    let mut t = TestCase::set_up();
+    let t = TestCase::set_up();
     let event_subscriber: Arc<dyn EventSubscriber> = Arc::new(TestEventSubscriber);
     t.event_manager.add_event_subscriber(event_subscriber);
     assert!(t.event_manager.has_listeners(PRE_FOO));
@@ -145,7 +145,7 @@ fn testAddEventSubscriber() {
     reason = "the test and the event manager share the listener, as PHP shares the object"
 )]
 fn testRemoveEventSubscriber() {
-    let mut t = TestCase::set_up();
+    let t = TestCase::set_up();
     let event_subscriber: Arc<dyn EventSubscriber> = Arc::new(TestEventSubscriber);
     t.event_manager
         .add_event_subscriber(event_subscriber.clone());

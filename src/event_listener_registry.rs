@@ -72,15 +72,16 @@ impl ListenerId {
 )]
 pub type Listeners = Vec<(ListenerId, Arc<dyn EventListener>)>;
 
-/// `Doctrine\Common\EventListenerRegistry`.
+/// `Doctrine\Common\EventListenerRegistry`. The methods take `&self`: the
+/// managers and connections that share a PHP event manager all change it.
 #[expect(
     clippy::disallowed_types,
     reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
 )]
 pub trait EventListenerRegistry: EventDispatcher {
     /// Adds an event listener that listens on the specified events.
-    fn add_event_listener(&mut self, events: &[&str], listener: Arc<dyn EventListener>);
+    fn add_event_listener(&self, events: &[&str], listener: Arc<dyn EventListener>);
 
     /// Removes an event listener from the specified events.
-    fn remove_event_listener(&mut self, events: &[&str], listener: &Arc<dyn EventListener>);
+    fn remove_event_listener(&self, events: &[&str], listener: &Arc<dyn EventListener>);
 }

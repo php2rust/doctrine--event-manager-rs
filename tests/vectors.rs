@@ -63,7 +63,7 @@ fn ordering_and_removal_as_php() {
             log: log.clone(),
         })
     };
-    let mut em = EventManager::new();
+    let em = EventManager::new();
     let (x, y, z) = (listener("x"), listener("y"), listener("z"));
 
     em.add_event_listener(&["a"], x.clone());
