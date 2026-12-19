@@ -63,7 +63,9 @@ impl EventManager {
         reason = "a listener that panics does not run under the lock, and the list is always whole"
     )]
     fn read(&self) -> RwLockReadGuard<'_, Events> {
-        self.listeners.read().unwrap_or_else(PoisonError::into_inner)
+        self.listeners
+            .read()
+            .unwrap_or_else(PoisonError::into_inner)
     }
 
     #[expect(
