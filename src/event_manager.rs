@@ -43,10 +43,34 @@ fn event_mut<'a>(events: &'a mut Events, event: &str) -> Option<&'a mut Listener
         .map(|(_, listeners)| listeners)
 }
 
-/// `Doctrine\Common\EventManager`. Its state is behind a lock, so a shared
-/// one (`Arc<EventManager>`, or `Arc<dyn EventManagerInterface>`) changes for
-/// all who hold it, also while its listeners run. A clone is PHP's `clone`:
-/// another manager with the same listeners.
+/// Adds `listener` to each of the events `names`.
+#[expect(
+    clippy::disallowed_types,
+    reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
+)]
+fn register(events: &mut Events, names: &[&str], id: ListenerId, listener: &Arc<dyn EventListener>) {
+    for &name in names {
+        if event(events, name).is_none() {
+            events.push((name.to_owned(), Vec::new()));
+        }
+        let Some(listeners) = event_mut(events, name) else {
+            continue;
+        };
+        // Overrides listener if a previous one was associated already
+        // Prevents duplicate listeners on same event (same instance only)
+        match listeners.iter_mut().find(|(known, _)| *known == id) {
+            Some(entry) => entry.1 = Arc::clone(listener),
+            None => listeners.push((id, Arc::clone(listener))),
+        }
+    }
+}
+
+/// `Doctrine\Common\EventManager`.
+///
+/// Its state is behind a lock, so a shared one (`Arc<EventManager>`, or
+/// `Arc<dyn EventManagerInterface>`) changes for all who hold it, also while
+/// its listeners run. A clone is PHP's `clone`: another manager with the same
+/// listeners.
 #[derive(Default)]
 pub struct EventManager {
     listeners: RwLock<Events>,
@@ -150,21 +174,7 @@ impl EventListenerRegistry for EventManager {
         // Picks the hash code related to that listener
         let oid = ListenerId::of(&listener);
 
-        let mut registered = self.write();
-        for &name in events {
-            if event(&registered, name).is_none() {
-                registered.push((name.to_owned(), Vec::new()));
-            }
-            let Some(listeners) = event_mut(&mut registered, name) else {
-                continue;
-            };
-            // Overrides listener if a previous one was associated already
-            // Prevents duplicate listeners on same event (same instance only)
-            match listeners.iter_mut().find(|(id, _)| *id == oid) {
-                Some(entry) => entry.1 = listener.clone(),
-                None => listeners.push((oid, listener.clone())),
-            }
-        }
+        register(&mut self.write(), events, oid, &listener);
     }
 
     fn remove_event_listener(&self, events: &[&str], listener: &Arc<dyn EventListener>) {

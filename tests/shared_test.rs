@@ -11,8 +11,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Weak};
 
 use php2rust_doctrine_event_manager::{
-    EventArgs, EventListener, EventListenerIntrospector, EventListenerRegistry,
-    EventManager, EventManagerInterface, ListenerError,
+    EventArgs, EventListener, EventListenerIntrospector, EventListenerRegistry, EventManager,
+    EventManagerInterface, ListenerError,
 };
 
 /// A listener that adds another one to its event manager when it is called.
