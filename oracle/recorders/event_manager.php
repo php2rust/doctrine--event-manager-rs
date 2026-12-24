@@ -8,7 +8,10 @@
 // after each dispatch, the methods called in order; the events listed by
 // getAllListeners() once an event lost its last listener; whether
 // dispatching such an event creates the empty EventArgs; what calling a
-// missing listener method throws.
+// missing listener method throws. A second scenario: a listener that throws
+// ends the dispatch; a method is found whatever the case of the event's
+// name; a listener added or removed during a dispatch counts from the next
+// one on; a subscriber's order; a numeric event name.
 
 declare(strict_types=1);
 
@@ -79,5 +82,77 @@ try {
 } catch (Error $e) {
     $out['missing_method'] = [get_class($e), $e->getMessage()];
 }
+
+final class Acting
+{
+    /** @param array<string, callable> $methods */
+    public function __construct(private array $methods)
+    {
+    }
+
+    public function act(EventArgs $e): void
+    {
+        ($this->methods['act'])();
+    }
+}
+
+final class Subscriber implements Doctrine\Common\EventSubscriber
+{
+    /** @return list<string> */
+    public function getSubscribedEvents(): array
+    {
+        return ['b', 'a', 'b'];
+    }
+}
+
+$log = [];
+$note = static function (string $entry) use (&$log): callable {
+    return static function () use (&$log, $entry): void {
+        $log[] = $entry;
+    };
+};
+$em = new EventManager();
+$em->addEventListener('act', new Acting(['act' => $note('first')]));
+$em->addEventListener('act', new Acting(['act' => static fn () => throw new RuntimeException('stop')]));
+$em->addEventListener('act', new Acting(['act' => $note('last')]));
+try {
+    $em->dispatchEvent('act');
+} catch (RuntimeException $e) {
+    $log[] = $e->getMessage();
+}
+$out['throwing_listener'] = $log;
+$log = [];
+
+$em = new EventManager();
+$em->addEventListener('ACT', new Acting(['act' => $note('called')]));
+$em->dispatchEvent('ACT');
+$em->dispatchEvent('act');
+$out['other_case'] = $log;
+$log = [];
+
+$em = new EventManager();
+$late = new Acting(['act' => $note('late')]);
+$removed = new Acting(['act' => $note('removed')]);
+$em->addEventListener('act', new Acting(['act' => static function () use ($em, $late, $removed): void {
+    $em->addEventListener('act', $late);
+    $em->removeEventListener('act', $removed);
+}]));
+$em->addEventListener('act', $removed);
+$em->dispatchEvent('act');
+$out['changed_during_dispatch'] = [$log];
+$log = [];
+$em->dispatchEvent('act');
+$out['changed_during_dispatch'][] = $log;
+
+$em = new EventManager();
+$subscriber = new Subscriber();
+$em->addEventSubscriber($subscriber);
+$out['subscriber_events'] = array_map('count', $em->getAllListeners());
+$em->removeEventSubscriber($subscriber);
+$out['subscriber_events_removed'] = array_map('count', $em->getAllListeners());
+
+$em = new EventManager();
+$em->addEventListener('12', $x);
+$out['numeric_name'] = [array_keys($em->getAllListeners()), $em->hasListeners('12')];
 
 echo json_encode($out, JSON_THROW_ON_ERROR), "\n";

@@ -51,10 +51,5 @@ assert_eq!(3, counter.0.load(Ordering::SeqCst));
 | `addEventSubscriber()` / `removeEventSubscriber()` with `getSubscribedEvents()` | `EventManager.php`, `EventSubscriber.php`, `EventSubscriberRegistry.php` | EventManagerTest |
 | The interfaces as traits; `EventManagerInterface` combines them | `EventManagerInterface.php` and the above | Compiled use |
 
-Not reproduced, and so not claimed:
-
-- PHP turns a numeric event name such as `"12"` into an int array key;
-  `getAllListeners()` gives every name as a string.
-- The single empty `EventArgs` instance is one per thread.
-- Listeners are called on a copy of the event's list, as PHP's `foreach`
-  does; the manager is not locked while they run.
+The differences from PHP, with their reasons and tests, are in
+[differences.md](differences.md).
