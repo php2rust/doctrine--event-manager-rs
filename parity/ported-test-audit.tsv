@@ -1,0 +1,9 @@
+upstream file	upstream test	rust test	audit status	notes
+tests/EventManagerTest.php	EventManagerTest::testAddEventListener	tests/event_manager_test.rs::testAddEventListener	reviewed	
+tests/EventManagerTest.php	EventManagerTest::testAddEventSubscriber	tests/event_manager_test.rs::testAddEventSubscriber	reviewed	
+tests/EventManagerTest.php	EventManagerTest::testDispatchEvent	tests/event_manager_test.rs::testDispatchEvent	reviewed	
+tests/EventManagerTest.php	EventManagerTest::testEmptyListenersListForUnregisteredEvent	tests/event_manager_test.rs::testEmptyListenersListForUnregisteredEvent	reviewed	
+tests/EventManagerTest.php	EventManagerTest::testInitialState	tests/event_manager_test.rs::testInitialState	reviewed	
+tests/EventManagerTest.php	EventManagerTest::testNoDispatchingForUnregisteredEvent	tests/event_manager_test.rs::testNoDispatchingForUnregisteredEvent	reviewed	ReflectionProperty replaced by a hidden accessor of the same property
+tests/EventManagerTest.php	EventManagerTest::testRemoveEventListener	tests/event_manager_test.rs::testRemoveEventListener	reviewed	
+tests/EventManagerTest.php	EventManagerTest::testRemoveEventSubscriber	tests/event_manager_test.rs::testRemoveEventSubscriber	reviewed	
