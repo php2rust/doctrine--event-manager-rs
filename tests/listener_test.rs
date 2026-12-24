@@ -4,7 +4,7 @@
 //!
 //! Upstream: none (doctrine/event-manager src/EventListenerRegistry.php)
 
-use php2rust_doctrine_event_manager::{EventArgs, EventListener, ListenerError};
+use php2rs_doctrine_event_manager::{EventArgs, EventListener, ListenerError};
 
 /// A listener with the trait's defaults.
 struct Plain;

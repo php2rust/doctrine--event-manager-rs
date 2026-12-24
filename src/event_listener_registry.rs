@@ -12,7 +12,7 @@ use std::error::Error;
 )]
 use std::sync::Arc;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::event_args::EventArgs;
 use crate::event_dispatcher::EventDispatcher;

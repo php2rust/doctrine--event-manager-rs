@@ -6,7 +6,7 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Weak};
 
-use php2rust_doctrine_event_manager::{
+use php2rs_doctrine_event_manager::{
     EventArgs, EventListener, EventListenerIntrospector, EventListenerRegistry, EventManager,
     EventManagerInterface, ListenerError,
 };

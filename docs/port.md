@@ -1,6 +1,6 @@
 # Doctrine Event Manager
 
-Private workspace crate: a port of `doctrine/event-manager` 2.1.1
+A port of `doctrine/event-manager` 2.1.1
 (`dda33921`). MIT; Doctrine source and tests copyright the Doctrine
 Project. Unofficial, not affiliated with or endorsed by Doctrine.
 
@@ -9,7 +9,7 @@ use std::any::Any;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use php2rust_doctrine_event_manager::{
+use php2rs_doctrine_event_manager::{
     EventArgs, EventDispatcher, EventListener, EventListenerRegistry, EventManager,
     ListenerError, undefined_method,
 };
