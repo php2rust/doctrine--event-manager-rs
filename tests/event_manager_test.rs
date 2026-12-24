@@ -14,7 +14,7 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use php2rust_doctrine_event_manager::{
+use php2rs_doctrine_event_manager::{
     EmptyEventArgs, EventArgs, EventDispatcher, EventListener, EventListenerIntrospector,
     EventListenerRegistry, EventManager, EventSubscriber, EventSubscriberRegistry, ListenerError,
     undefined_method,

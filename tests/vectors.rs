@@ -11,8 +11,8 @@
 use std::mem;
 use std::sync::{Arc, Mutex};
 
-use php_value::Thrown;
-use php2rust_doctrine_event_manager::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_event_manager::{
     EmptyEventArgs, EventArgs, EventDispatcher, EventListener, EventListenerIntrospector,
     EventListenerRegistry, EventManager, EventSubscriber, EventSubscriberRegistry, ListenerError,
     undefined_method,
