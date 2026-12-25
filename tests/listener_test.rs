@@ -4,7 +4,17 @@
 //!
 //! Upstream: none (doctrine/event-manager src/EventListenerRegistry.php)
 
-use php2rs_doctrine_event_manager::{EventArgs, EventListener, ListenerError};
+use std::any::Any;
+#[expect(
+    clippy::disallowed_types,
+    reason = "the event manager shares its listeners, as PHP shares the objects"
+)]
+use std::sync::Arc;
+
+use php2rs_doctrine_event_manager::{
+    EventArgs, EventListener, EventListenerIntrospector as _, EventListenerRegistry as _,
+    EventManager, ListenerError,
+};
 
 /// A listener with the trait's defaults.
 struct Plain;
@@ -41,4 +51,23 @@ fn listener_class_and_invoke() {
     let invokable: &dyn EventListener = &Invokable;
     assert_eq!(invokable.class(), "App\\Listener\\Invokable");
     assert!(invokable.is_invokable());
+}
+
+/// `$listener instanceof Invokable` on the listeners of a manager.
+#[test]
+#[expect(
+    clippy::disallowed_types,
+    reason = "the event manager shares its listeners, as PHP shares the objects"
+)]
+fn a_listener_is_found_by_its_type() {
+    let events = EventManager::new();
+    events.add_event_listener(&["flush"], Arc::new(Plain));
+    events.add_event_listener(&["flush"], Arc::new(Invokable));
+
+    let listeners = events.get_listeners("flush");
+    let invokables = listeners.iter().filter(|(_, listener)| {
+        let listener: &dyn Any = &**listener;
+        listener.is::<Invokable>()
+    });
+    assert_eq!(invokables.count(), 1);
 }

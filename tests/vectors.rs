@@ -115,7 +115,7 @@ struct Acting<F>(F);
 
 impl<F> EventListener for Acting<F>
 where
-    F: Fn() -> Result<(), ListenerError> + Send + Sync,
+    F: 'static + Fn() -> Result<(), ListenerError> + Send + Sync,
 {
     fn call(&self, event_name: &str, _e: &dyn EventArgs) -> Result<(), ListenerError> {
         match event_name {

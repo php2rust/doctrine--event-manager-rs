@@ -4,7 +4,7 @@
 //!
 //! Upstream: doctrine/event-manager src/EventListenerRegistry.php
 
-use std::any::type_name;
+use std::any::{Any, type_name};
 use std::error::Error;
 #[expect(
     clippy::disallowed_types,
@@ -21,7 +21,12 @@ use crate::event_dispatcher::EventDispatcher;
 pub type ListenerError = Box<dyn Error + Send + Sync>;
 
 /// A listener object.
-pub trait EventListener: Send + Sync {
+///
+/// `$listener instanceof T` is `(listener as &dyn Any).downcast_ref::<T>()`,
+/// for example on the listeners that
+/// [`get_all_listeners()`](crate::EventListenerIntrospector::get_all_listeners)
+/// gives.
+pub trait EventListener: Any + Send + Sync {
     /// `$listener->$eventName($eventArgs)`. A listener without such a
     /// method returns [`undefined_method()`], PHP's `Error`.
     fn call(&self, event_name: &str, event_args: &dyn EventArgs) -> Result<(), ListenerError>;
