@@ -42,6 +42,18 @@ pub trait EventListener: Any + Send + Sync {
     fn is_invokable(&self) -> bool {
         false
     }
+
+    /// The listener that this one calls, when it only stands for another
+    /// one (a service that a container keeps). Code that looks for a
+    /// listener of its own type asks for it, as PHP does with
+    /// `instanceof`. The default is `None`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "listeners are PHP objects, shared by the manager and the caller as in PHP"
+    )]
+    fn target(&self) -> Option<Arc<dyn EventListener>> {
+        None
+    }
 }
 
 /// PHP's `Error` for a call to a method the listener's class does not have.
