@@ -3,14 +3,16 @@ name = "php2rs-doctrine-event-manager"
 # This crate's own version, then the version of doctrine/event-manager it ports.
 version = "0.1.0+2.1.1"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of doctrine/event-manager to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of doctrine/event-manager: listeners registered on a manager, and events dispatched through it. Part of https://php2rust.io. Source: https://github.com/php2rust/doctrine--event-manager-rs. Original: https://github.com/doctrine/event-manager"
 repository = "https://github.com/php2rust/doctrine--event-manager-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "doctrine", "event-manager"]
+categories = ["rust-patterns"]
 include = ["/src", "/docs/port.md", "/README.md", "/LICENSE*"]
 # The integration tests build as one binary (tests/main.rs) instead of one
 # per file: one link and one set of build artifacts.
